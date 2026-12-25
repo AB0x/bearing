@@ -4,7 +4,6 @@ import java.io.DataInputStream
 import java.io.OutputStream
 import java.net.InetSocketAddress
 import java.net.Socket
-import javax.net.ssl.HttpsURLConnection
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.SSLSocketFactory
 import java.util.concurrent.LinkedBlockingQueue
@@ -25,8 +24,9 @@ class Mqtt(val host: String, val port: Int, private val listen: String, private 
     private fun talk() {
         onState("Connecting")
         val raw = Socket().apply { connect(InetSocketAddress(host, port), 8000); tcpNoDelay = true }
-        val s = if (port == 1883) raw else ((SSLSocketFactory.getDefault() as SSLSocketFactory).createSocket(raw, host, port, true) as SSLSocket).also { sock = it; it.soTimeout = 10_000; it.startHandshake()
-            if (!HttpsURLConnection.getDefaultHostnameVerifier().verify(host, it.session)) error("Wrong certificate") }
+        val s = if (port == 1883) raw else ((SSLSocketFactory.getDefault() as SSLSocketFactory).createSocket(raw, host, port, true) as SSLSocket).also { sock = it; it.soTimeout = 10_000
+            // Makes the handshake itself refuse a certificate that belongs to another host.
+            it.sslParameters = it.sslParameters.apply { endpointIdentificationAlgorithm = "HTTPS" }; it.startHandshake() }
         sock = s; s.soTimeout = 10_000; val o = s.getOutputStream(); val i = DataInputStream(s.getInputStream().buffered())
         val id = "b" + java.util.UUID.randomUUID().toString().replace("-", "").take(20)
         packet(o, 0x10, str("MQTT") + byteArrayOf(4, 2, 0, 30) + str(id))

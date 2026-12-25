@@ -106,7 +106,7 @@ class Engine(private val c: Context) {
             if (beat % 40 == 0) { ble?.nudge(); aware?.nudge(); uwb?.start() }
             if (beat % 25 == 0) { rate = packets / 5.0; packets = 0 }
             calibrate?.let { l -> if (t > calibrateEnd) { if (l.size >= 5) { val r = l.sorted()[l.size / 2] - 3.7; finder.refMean = r; finder.refSd = 2.5; keep(person!!.copy(reference = r)) }; calibrate = null } }
-            val near = finder.estimate()?.let { it.metres < 18 } == true || fresh("rtt", 6.0)?.let { it.first < 18 } == true; val heard = last?.takeIf { t - lastAt < 8 }
+            val near = finder.estimate()?.let { it.near < 40 } == true || fresh("rtt", 6.0)?.let { it.first < 40 } == true; val heard = last?.takeIf { t - lastAt < 8 }
             chirper?.set(near && canChirp() && heard?.sound == true, !(store.sound == SoundUse.AUDIBLE || heard?.loud == true))
             beacon.ring(heard?.ring == true && t > hushUntil)
         }
@@ -185,7 +185,7 @@ class Engine(private val c: Context) {
         fun r(name: String, key: String, sec: Double, idle: String) { val x = fresh(key, sec); add(Link(name, x?.let { m(it.first) }, if (x != null) "give or take ${m(x.second)}, ${(t - x.third).roundToInt()} s ago" else idle, x != null)) }
         val s = sim; if (s != null) { add(Link("Pretend Bluetooth", "%.0f dBm".format(s.lastDbm), "Weakened by distance and by bodies", true)); add(Link("Pretend Wi-Fi timing", m(s.lastFlight), "About a metre of error, with reflections", true)); add(Link("True answer", m(s.world.metres), "Bearing %.0f°, hidden from the maths".format(s.world.bearing), true)); return@buildList }
         val st = !strength.isNaN() && t - strengthAt < 6; add(Link("Bluetooth strength", if (st) "%.0f dBm".format(strength) else null, if (st) "%.0f packets a second".format(rate) + (last?.heard?.let { ", they hear me at %.0f dBm".format(it) } ?: "") else ble?.note ?: "Off", st))
-        r("Wi-Fi flight time", "rtt", 6.0, aware?.note ?: "Off"); r("Ultra-wideband", "uwb", 4.0, uwb?.note ?: "Off"); r("Sound chirps", "sound", 7.0, if (chirper?.on == true) chirper!!.note else if (store.sound == SoundUse.OFF) "Switched off" else "Starts within about 18 m")
+        r("Wi-Fi flight time", "rtt", 6.0, aware?.note ?: "Off"); r("Ultra-wideband", "uwb", 4.0, uwb?.note ?: "Off"); r("Sound chirps", "sound", 7.0, if (chirper?.on == true) chirper!!.note else if (store.sound == SoundUse.OFF) "Switched off" else "Starts when they are near")
         r("Satellite positions", "gps", 15.0, when { position.fix == null -> position.note; theirs == null -> "Waiting for their position"; else -> "Out of date" }); r("Raw satellite difference", "raw", 15.0, if (position.skies.isEmpty()) "No raw readings yet" else "${position.skies.last().sats.size} satellites here, waiting for theirs")
         add(Link("Internet", if (nets.any { it.up }) "On" else null, if (!store.online) "Not used in no-network mode" else netNotes.entries.joinToString { "${it.key}: ${it.value}" }.ifEmpty { "Connecting" }, nets.any { it.up }))
     }

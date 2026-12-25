@@ -18,7 +18,8 @@ class Fft(val n: Int) {
 }
 
 /** One chirp: a tone that slides from [f0] to [f1], easy to find to a fraction of a sample even under noise. */
-class Chirp(val fs: Int, f0: Double, f1: Double, val n: Int = 2048) {
+class Chirp(val fs: Int, f0: Double, f1: Double, val n: Int = 2048, private val fft: Fft = Fft(8192)) {
+    private val SIZE = fft.n
     private val ph = DoubleArray(n) { val t = it.toDouble() / fs; val d = n.toDouble() / fs; 2 * PI * (f0 * t + (f1 - f0) * t * t / (2 * d)) }
     private val win = DoubleArray(n) { .5 - .5 * cos(2 * PI * it / (n - 1)) }
     val wave = FloatArray(n) { (win[it] * sin(ph[it])).toFloat() }
@@ -35,15 +36,12 @@ class Chirp(val fs: Int, f0: Double, f1: Double, val n: Int = 2048) {
     class Hit(val at: Double, val clear: Double)
 
     companion object {
-        const val SIZE = 8192; const val HOP = 4096
-        /** New offsets start here, leaving earlier ones to look back over for the direct arrival. */
-        const val BACK = 1024
-        val fft = Fft(SIZE)
+        const val HOP = 4096
         private fun peak(e: FloatArray, i: Int): Double { if (i < 1 || i > e.size - 2) return i.toDouble(); val a = e[i - 1]; val b = e[i]; val c = e[i + 1]; val d = a - 2 * b + c; return i + if (d < 0) .5 * (a - c) / d else 0.0 }
         /** The direct arrival: the first clear peak, not a later and louder echo. */
-        fun first(e: FloatArray, lo: Int = BACK, hi: Int = BACK + HOP, need: Double = 9.0): Hit? {
+        fun first(e: FloatArray, lo: Int, hi: Int, need: Double = 9.0): Hit? {
             var top = lo; for (i in lo until hi) if (e[i] > e[top]) top = i
-            val mid = e.copyOf().also { it.sort() }[e.size / 2] + 1e-12f; val clear = e[top] / mid.toDouble(); if (clear < need) return null
+            val mid = e.copyOfRange(lo, hi).also { it.sort() }[(hi - lo) / 2] + 1e-12f; val clear = e[top] / mid.toDouble(); if (clear < need) return null
             for (i in max(1, top - 480) until top) if (e[i] > .4f * e[top] && e[i] > mid * need && i > 0 && e[i] >= e[i - 1] && e[i] >= e[i + 1]) return Hit(peak(e, i), clear)
             return Hit(peak(e, top), clear)
         }
@@ -56,9 +54,15 @@ class Chirp(val fs: Int, f0: Double, f1: Double, val n: Int = 2048) {
  */
 class SoundRanger(val fs: Int, val leader: Boolean, quiet: Boolean) {
     enum class Act { NONE, PLAY_UP, PLAY_DOWN }
-    private val lo = if (quiet) 16500.0 else 2500.0; private val hi = if (quiet) 20000.0 else 6500.0
-    val up = Chirp(fs, lo, hi); val down = Chirp(fs, hi, lo)
-    private val a = FloatArray(Chirp.SIZE); private val b = FloatArray(Chirp.SIZE); private var base = -(Chirp.SIZE - Chirp.HOP).toLong(); private var stereo = false
+    // Silent chirps are too high for most adults. They last a third of a second, eight times longer than the audible ones: spreading the energy
+    // over time lets the receiver pull them out of 9 dB more noise. One slides up and one down, so walking (Doppler) cancels out.
+    private val lo = if (quiet) 17000.0 else 2500.0; private val hi = if (quiet) 20000.0 else 6500.0; private val n = if (quiet) 16384 else 2048
+    private val fft = Fft(if (quiet) 32768 else 8192); private val need = if (quiet) 6.5 else 9.0
+    val up = Chirp(fs, lo, hi, n, fft); val down = Chirp(fs, hi, lo, n, fft)
+    private val size = fft.n
+    /** New offsets start here, leaving earlier ones to look back over for the direct arrival. */
+    private val back = size - n - Chirp.HOP - 512
+    private val a = FloatArray(size); private val b = FloatArray(size); private var base = -(size - Chirp.HOP).toLong(); private var stereo = false
     private var tUp = Double.NaN; private var next = fs.toLong(); private var answer = -1L; private var lagSeen = Double.NaN
     var seq = 0; private set
     var gap = 0.0; private set
@@ -67,7 +71,7 @@ class SoundRanger(val fs: Int, val leader: Boolean, quiet: Boolean) {
     var clear = 0.0; private set
 
     fun feed(x: FloatArray, y: FloatArray?): Act {
-        stereo = y != null; val keep = Chirp.SIZE - Chirp.HOP
+        stereo = y != null; val keep = size - Chirp.HOP
         System.arraycopy(a, Chirp.HOP, a, 0, keep); System.arraycopy(x, 0, a, keep, Chirp.HOP)
         if (y != null) { System.arraycopy(b, Chirp.HOP, b, 0, keep); System.arraycopy(y, 0, b, keep, Chirp.HOP) }
         base += Chirp.HOP; val start = base - keep; if (start < 0) return Act.NONE
@@ -76,23 +80,23 @@ class SoundRanger(val fs: Int, val leader: Boolean, quiet: Boolean) {
         val eu = up.match(r, i); val ed = down.match(r, i); val kind = if (top(eu) >= top(ed)) up else down
         val e = if (kind === up) eu else ed
         // Still climbing at the far edge: the chirp is only partly recorded, and the next block will see it whole.
-        val whole = e.max() < 1.3f * top(e)
-        if (whole) Chirp.first(e)?.let { h -> val at = start + h.at
-            if (kind === up) { if (leader || answer < 0) { if (tUp.isNaN() || abs(at - tUp) > 3000) { tUp = at; if (!leader) { answer = at.toLong() + (fs * .3).toLong(); clear = h.clear; lagSeen = side(kind, h.at) } } } }
+        val whole = (back until e.size).maxOf { e[it] } < 1.3f * top(e)
+        if (whole) Chirp.first(e, back, back + Chirp.HOP, need)?.let { h -> val at = start + h.at
+            if (kind === up) { if (leader || answer < 0) { if (tUp.isNaN() || abs(at - tUp) > 3000) { tUp = at; if (!leader) { answer = at.toLong() + max(n + (fs * .12).toLong(), (fs * .3).toLong()); clear = h.clear; lagSeen = side(kind, h.at) } } } }
             else if (at - tUp > fs * .15 && at - tUp < fs * 1.6) {
                 if (leader) { clear = h.clear; lagSeen = side(kind, h.at) }
                 gap = at - tUp; lag = lagSeen; seq = (seq + 1) and 255; tUp = Double.NaN; answer = -1
             }
         }
-        val now = start + Chirp.SIZE
+        val now = start + size
         if (leader && now > next) { next = now + (fs * 2.2).toLong(); tUp = Double.NaN; return Act.PLAY_UP }
         if (!leader && answer in 1..now) { answer = Long.MAX_VALUE; return Act.PLAY_DOWN }
         if (!leader && now - tUp > fs * 1.8) { tUp = Double.NaN; answer = -1 }
         return Act.NONE
     }
 
-    private fun top(e: FloatArray): Float { var m = 0f; for (k in Chirp.BACK until Chirp.BACK + Chirp.HOP) if (e[k] > m) m = e[k]; return m }
-    private fun spectrum(x: FloatArray): Pair<DoubleArray, DoubleArray> { val r = DoubleArray(Chirp.SIZE) { x[it].toDouble() }; val i = DoubleArray(Chirp.SIZE); Chirp.fft.run(r, i); return r to i }
+    private fun top(e: FloatArray): Float { var m = 0f; for (k in back until back + Chirp.HOP) if (e[k] > m) m = e[k]; return m }
+    private fun spectrum(x: FloatArray): Pair<DoubleArray, DoubleArray> { val r = DoubleArray(size) { x[it].toDouble() }; val i = DoubleArray(size); fft.run(r, i); return r to i }
     private fun side(k: Chirp, at: Double): Double { if (!stereo) return Double.NaN; val (r, i) = spectrum(b); val e = k.match(r, i); val c = at.roundToInt(); return (Chirp.first(e, max(0, c - 40), min(e.size, c + 41), 6.0) ?: return Double.NaN).at - at }
 
     companion object {
