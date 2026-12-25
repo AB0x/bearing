@@ -1,0 +1,101 @@
+IED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.ab0x.bearing fieldId=0 fieldName=null extras=null}, false)
+12-25 17:35:36.616   529   935 W InputManager-JNI: Input channel object 'be51e4c Splash Screen com.ab0x.bearing (client)' was disposed without first being removed with the input manager!
+12-25 17:35:36.622   529  1726 D CoreBackPreview: Window{be51e4c u0 Splash Screen com.ab0x.bearing EXITING}: Setting back callback null
+12-25 17:35:38.370   870   870 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.ab0x.bearing, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-25 17:35:38.735  3788  4118 D ProfileInstaller: Installing profile for com.ab0x.bearing
+12-25 17:35:45.628  1662  1662 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.ab0x.bearing], userId:[0], reason:[package is added.].
+12-25 17:35:46.068  1662  1662 I AiAiEcho: AppFetcherImpl onPackageChanged com.ab0x.bearing.
+12-25 17:35:46.068  1662  3148 I AiAiEcho: AppIndexer Package:[com.ab0x.bearing] UserProfile:[0] Enabled:[true].
+12-25 17:35:46.069  1662  3148 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.ab0x.bearing], userId:[0], reason:[package is updated.].
+12-25 17:35:55.405  1513  4699 I BlockstoreStorage: Clearing Blockstore Data for package com.ab0x.bearing [CONTEXT service_id=258 ]
+12-25 17:36:12.979  3788  3788 I ImeTracker: com.ab0x.bearing:fee5aee6: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-25 17:36:12.979  1577  1577 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x1001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ab0x.bearing fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, false)
+12-25 17:36:12.985  1577  1577 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x1001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ab0x.bearing fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, true)
+12-25 17:36:13.006  1577  1577 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x1001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ab0x.bearing fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}]}, false)
+12-25 17:36:13.032  3788  3788 I ImeTracker: com.ab0x.bearing:74c90f0: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-25 17:36:13.140  1577  1577 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x1001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.ab0x.bearing fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
+12-25 17:36:13.198   529  1726 D CoreBackPreview: Window{aba5a93 u0 com.ab0x.bearing/com.ab0x.bearing.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8dc85a4, mPriority=0, mIsAnimationCallback=false}
+12-25 17:36:13.204   529  2117 I ImeTracker: com.ab0x.bearing:fee5aee6: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-25 17:36:14.866  3788  3788 I ImeTracker: com.ab0x.bearing:74c90f0: onShown
+12-25 17:36:15.373  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 50969(2433KB) AllocSpace objects, 2(40KB) LOS objects, 27% free, 5165KB/7159KB, paused 27us,9us total 229.055ms
+12-25 17:36:15.471   457  3314 I CameraService: CameraService::connect call (PID 3788 "com.ab0x.bearing", camera ID 1) and Camera API version 2
+12-25 17:36:15.654   457  3314 I Camera2ClientBase: Camera 1: Opened. Client: com.ab0x.bearing (PID 3788, UID 10192)
+12-25 17:36:18.707  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 25759(1231KB) AllocSpace objects, 6(1032KB) LOS objects, 49% free, 5518KB/10MB, paused 34us,12us total 323.398ms
+12-25 17:36:20.560  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 4166(528KB) AllocSpace objects, 28(4816KB) LOS objects, 38% free, 6742KB/10MB, paused 27us,11us total 316.452ms
+12-25 17:36:21.881  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 5316(631KB) AllocSpace objects, 38(6536KB) LOS objects, 49% free, 5999KB/11MB, paused 45us,11us total 677.187ms
+12-25 17:36:24.200  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 5320(571KB) AllocSpace objects, 32(5504KB) LOS objects, 49% free, 6053KB/11MB, paused 20us,35us total 540.748ms
+12-25 17:36:25.384  3788  3788 I ImeTracker: com.ab0x.bearing:62993e7f: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-25 17:36:25.392  3788  3788 I ImeTracker: com.ab0x.bearing:3caf171: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-25 17:36:25.689  3788  3788 I ImeTracker: com.ab0x.bearing:3caf171: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-25 17:36:25.701   529  1464 D CoreBackPreview: Window{aba5a93 u0 com.ab0x.bearing/com.ab0x.bearing.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b81ae9, mPriority=0, mIsAnimationCallback=false}
+12-25 17:36:25.744  3788  3788 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.ab0x.bearing>
+12-25 17:36:25.744  3788  3788 W FrameTracker: Missed SF frame:UNKNOWN: 80, 20409, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.ab0x.bearing>
+12-25 17:36:25.744  3788  3788 W FrameTracker: Missed App frame:UNKNOWN: 72, 20417, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.ab0x.bearing>
+12-25 17:36:25.744  3788  3788 W FrameTracker: Missed App frame:UNKNOWN: 88, 20432, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.ab0x.bearing>
+12-25 17:36:25.744  3788  3788 W FrameTracker: Missed SF frame:UNKNOWN: 88, 20432, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.ab0x.bearing>
+12-25 17:36:25.799  3788  3788 I ImeTracker: com.ab0x.bearing:6ad92ac4: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-25 17:36:25.834   529  2027 I ImeTracker: com.ab0x.bearing:6ad92ac4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 17:36:25.844  3788  3788 I ImeTracker: com.ab0x.bearing:62993e7f: onHidden
+12-25 17:36:27.959  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 45992(2567KB) AllocSpace objects, 36(5952KB) LOS objects, 49% free, 9176KB/17MB, paused 10.034ms,289us total 1.955s
+12-25 17:36:30.610  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 65819(3566KB) AllocSpace objects, 56(9632KB) LOS objects, 63% free, 6731KB/17MB, paused 4.508ms,19us total 720.986ms
+12-25 17:36:33.493  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 102860(5252KB) AllocSpace objects, 52(8944KB) LOS objects, 49% free, 8096KB/15MB, paused 3.358ms,26us total 1.129s
+12-25 17:36:34.775  3788  3788 I ImeTracker: com.ab0x.bearing:a0e070d1: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-25 17:36:34.775  3788  3788 I ImeTracker: com.ab0x.bearing:a0e070d1: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-25 17:36:34.780  1577  1577 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.ab0x.bearing fieldId=0 fieldName=null extras=null}, true)
+12-25 17:36:34.929  1046  1071 D BtGatt.ScanManager: startScan()  [ScanClient scanModeApp 2 scanModeUsed 2 [appScanStats com.ab0x.bearing]]
+12-25 17:36:34.940  1046  1273 D BtGatt.ScanManager: Start gattClientScanNative with old scanMode -1 new scanMode 2 ( in MS: 100 / 100, in scan unit: 160 / 160 ) [ScanClient scanModeApp 2 scanModeUsed 2 [appScanStats com.ab0x.bearing]]
+12-25 17:36:35.079   529  2131 I ActivityManager: Background started FGS: Allowed [callingPackage: com.ab0x.bearing; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.ab0x.bearing/.device.ShareService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-25 17:36:36.634  3788  3788 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.ab0x.bearing>
+12-25 17:36:36.635  3788  3788 W FrameTracker: Missed App frame:UNKNOWN: 74, 21703, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.ab0x.bearing>
+12-25 17:36:36.635  3788  3788 W FrameTracker: Missed SF frame:UNKNOWN: 74, 21703, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.ab0x.bearing>
+12-25 17:36:38.818  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 104342(2674KB) AllocSpace objects, 55(7340KB) LOS objects, 0% free, 17MB/17MB, paused 152us,14us total 585.552ms
+12-25 17:36:39.652  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 18388(621KB) AllocSpace objects, 77(11MB) LOS objects, 49% free, 20MB/40MB, paused 5.341ms,76us total 833.380ms
+12-25 17:36:39.652   457  5210 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 1 completed. Client was: com.ab0x.bearing (PID 3788, UID 10192)
+12-25 17:36:40.747  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 80404(2048KB) AllocSpace objects, 180(30MB) LOS objects, 61% free, 14MB/38MB, paused 69us,13us total 271.313ms
+12-25 17:36:41.885   529   837 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.ab0x.bearing/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-25 17:36:41.886   854   883 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.ab0x.bearing/com.ab0x.bearing.MainActivity}
+12-25 17:36:43.223  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 86948(2335KB) AllocSpace objects, 200(32MB) LOS objects, 45% free, 29MB/53MB, paused 75.606ms,16us total 1.323s
+12-25 17:36:44.587  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 101107(2624KB) AllocSpace objects, 260(44MB) LOS objects, 69% free, 10MB/34MB, paused 5.869ms,13us total 338.235ms
+12-25 17:36:45.786  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 88146(2390KB) AllocSpace objects, 176(28MB) LOS objects, 49% free, 7512KB/14MB, paused 35us,12us total 193.665ms
+12-25 17:36:46.484  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 20628(593KB) AllocSpace objects, 32(5728KB) LOS objects, 0% free, 17MB/17MB, paused 45.034ms,12us total 455.940ms
+12-25 17:36:47.423  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 42683(1129KB) AllocSpace objects, 117(19MB) LOS objects, 49% free, 14MB/29MB, paused 38us,14us total 939.117ms
+12-25 17:36:48.333  3788  4810 I om.ab0x.bearing: IncrementDisableThreadFlip blocked for 34.057ms
+12-25 17:36:49.313  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 41410(1114KB) AllocSpace objects, 127(21MB) LOS objects, 0% free, 33MB/33MB, paused 218.894ms,13us total 1.238s
+12-25 17:36:49.372   529  2116 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.ab0x.bearing/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-25 17:36:49.407   854   883 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.ab0x.bearing/com.ab0x.bearing.MainActivity}
+12-25 17:36:50.422  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 75325(2119KB) AllocSpace objects, 229(37MB) LOS objects, 49% free, 11MB/22MB, paused 4.250ms,16us total 1.101s
+12-25 17:36:51.200  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 60562(1623KB) AllocSpace objects, 120(20MB) LOS objects, 49% free, 11MB/22MB, paused 39us,13us total 459.988ms
+12-25 17:36:52.399  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 54827(1486KB) AllocSpace objects, 110(18MB) LOS objects, 49% free, 16MB/33MB, paused 31us,16us total 746.959ms
+12-25 17:36:54.547  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 92966(2420KB) AllocSpace objects, 140(23MB) LOS objects, 0% free, 36MB/36MB, paused 288us,15us total 1.421s
+12-25 17:36:54.912  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 71888(1917KB) AllocSpace objects, 169(27MB) LOS objects, 49% free, 15MB/31MB, paused 22us,13us total 364.313ms
+12-25 17:36:55.802  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 59469(1564KB) AllocSpace objects, 130(22MB) LOS objects, 72% free, 8961KB/31MB, paused 23us,22us total 124.038ms
+12-25 17:36:57.466  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 83686(2192KB) AllocSpace objects, 197(33MB) LOS objects, 49% free, 9469KB/18MB, paused 27us,15us total 364.724ms
+12-25 17:36:58.063  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 20243(597KB) AllocSpace objects, 52(9200KB) LOS objects, 34% free, 12MB/18MB, paused 82us,14us total 261.854ms
+12-25 17:36:59.514  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 51792(1406KB) AllocSpace objects, 138(23MB) LOS objects, 49% free, 19MB/39MB, paused 256us,14us total 1.151s
+12-25 17:37:00.695  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 92030(2398KB) AllocSpace objects, 192(32MB) LOS objects, 73% free, 9043KB/32MB, paused 30us,11us total 188.311ms
+12-25 17:37:02.166  3788  3821 W om.ab0x.bearing: Weak pointer dereference blocked for 66 milliseconds.
+12-25 17:37:02.166  3788  3788 W om.ab0x.bearing: Weak pointer dereference blocked for 39 milliseconds.
+12-25 17:37:02.598  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 63803(1738KB) AllocSpace objects, 158(26MB) LOS objects, 49% free, 21MB/43MB, paused 28us,15us total 821.345ms
+12-25 17:37:04.354  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 63510(1742KB) AllocSpace objects, 208(34MB) LOS objects, 50% free, 21MB/43MB, paused 14.038ms,16us total 614.781ms
+12-25 17:37:05.491  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 101672(2998KB) AllocSpace objects, 200(33MB) LOS objects, 49% free, 11MB/22MB, paused 17us,16us total 179.336ms
+12-25 17:37:06.285  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 41823(1240KB) AllocSpace objects, 84(14MB) LOS objects, 43% free, 12MB/22MB, paused 994us,14us total 260.607ms
+12-25 17:37:07.044  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 61777(1625KB) AllocSpace objects, 98(16MB) LOS objects, 49% free, 11MB/22MB, paused 21us,14us total 335.008ms
+12-25 17:37:09.122  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 71351(1968KB) AllocSpace objects, 130(22MB) LOS objects, 50% free, 16MB/33MB, paused 160us,15us total 671.996ms
+12-25 17:37:10.235  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 63771(1707KB) AllocSpace objects, 150(25MB) LOS objects, 60% free, 13MB/33MB, paused 794us,16us total 315.892ms
+12-25 17:37:11.505  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 93503(2444KB) AllocSpace objects, 150(25MB) LOS objects, 49% free, 11MB/23MB, paused 2.158ms,14us total 309.348ms
+12-25 17:37:12.966  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 60479(1582KB) AllocSpace objects, 71(11MB) LOS objects, 0% free, 29MB/29MB, paused 182.936ms,14us total 893.279ms
+12-25 17:37:13.645  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 21906(653KB) AllocSpace objects, 42(7464KB) LOS objects, 5% free, 14MB/15MB, paused 38.925ms,15us total 285.953ms
+12-25 17:37:14.060  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 30927(887KB) AllocSpace objects, 83(13MB) LOS objects, 49% free, 7820KB/15MB, paused 29us,15us total 321.768ms
+12-25 17:37:23.474  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 280893(7251KB) AllocSpace objects, 0(0B) LOS objects, 46% free, 8375KB/15MB, paused 176us,13us total 113.596ms
+12-25 17:37:32.203   529   606 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.ab0x.bearing/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-25 17:37:32.205   854   883 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.ab0x.bearing/com.ab0x.bearing.MainActivity}
+12-25 17:37:32.755  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 178334(4676KB) AllocSpace objects, 6(144KB) LOS objects, 36% free, 6992KB/10MB, paused 87us,64us total 374.472ms
+12-25 17:37:36.895  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 230698(5852KB) AllocSpace objects, 1(24KB) LOS objects, 49% free, 8636KB/16MB, paused 53us,13us total 2.130s
+12-25 17:37:42.402   529   923 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.ab0x.bearing/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-25 17:37:42.436   854   883 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.ab0x.bearing/com.ab0x.bearing.MainActivity}
+12-25 17:37:42.550  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 429545(10MB) AllocSpace objects, 12(288KB) LOS objects, 64% free, 6083KB/16MB, paused 45us,14us total 235.419ms
+12-25 17:37:47.706  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 450324(11MB) AllocSpace objects, 0(0B) LOS objects, 49% free, 6108KB/11MB, paused 27us,15us total 130.192ms
+12-25 17:37:57.546   529   548 V WindowManager:     info={id=15 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{b4377f8 Task{8c1070c #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x3ff6e62 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{9d5a26a Task{3c3da84 #8 type=standard A=10192:com.ab0x.bearing}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x687f70c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{253c95d token=android.os.Binder@b937734})/@0x959bbba sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-25 17:37:58.263  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 217103(5608KB) AllocSpace objects, 6(144KB) LOS objects, 38% free, 7460KB/11MB, paused 26us,15us total 1.168s
+12-25 17:38:01.781  3788  3794 I om.ab0x.bearing: Background concurrent copying GC freed 228853(5757KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 6646KB/12MB, paused 31us,15us total 513.837ms
+12-25 17:38:06.012  3788  3794 I om.ab0x.bearing: Background young concurrent copying GC freed 270188(6718KB) AllocSpace objects, 6(144KB) LOS objects, 53% free, 6184KB/12MB, paused 55us,20us total 320.107ms
