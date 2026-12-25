@@ -14,7 +14,7 @@ import android.os.SystemClock
  * Phones with the long-range radio mode send a second, slower and tougher announcement that reaches several times further.
  */
 @SuppressLint("MissingPermission")
-class Ble(private val c: Context, private val h: Handler, private val relay: () -> Boolean, private val onSmall: (ByteArray, Int?) -> Boolean, private val onFull: (ByteArray, Int?) -> Boolean) {
+class Ble(private val c: Context, private val h: Handler, private val relay: () -> Boolean, private val onSmall: (ByteArray, Int?) -> Boolean, private val onFull: (ByteArray, Int?) -> Unit) {
     private var a: BluetoothAdapter? = null; private var near: AdvertisingSet? = null; private var far: AdvertisingSet? = null
     private var nearCb: AdvertisingSetCallback? = null; private var farCb: AdvertisingSetCallback? = null; private var scanCb: ScanCallback? = null
     var note = "Off"; private set
