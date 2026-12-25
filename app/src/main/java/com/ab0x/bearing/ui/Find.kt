@@ -31,11 +31,13 @@ import kotlin.math.*
 fun metres(v: Double) = if (v < 995) "${if (v < 30) v.roundToInt() else (v / 5).roundToInt() * 5} m" else "%.1f km".format(v / 1000)
 fun ago(s: Double) = if (s < 60) "${s.roundToInt()} seconds ago" else if (s < 5400) "${(s / 60).roundToInt()} min ago" else "${(s / 3600).roundToInt()} hours ago"
 
+private fun String.big() = replaceFirstChar { it.uppercase() }
+
 private fun sentence(v: View, n: String) = when (v.say) {
     LISTENING -> "Listening for $n. Ask them to open Bearing and tap your name."
     LOST -> "Lost touch with $n. This is where they were ${ago(v.silent ?: 0.0)}, counting your steps since."
     COMPASS -> "The compass is unsure here. Move the phone in a figure of eight."
-    HERE -> "$n is within a few steps. Look up."
+    HERE -> "${n.big()} is within a few steps. Look up."
     TWO_WAYS -> "Two directions fit. Walk 10 steps along the solid arrow to settle it."
     SPIN -> "Hold the phone at your chest and turn slowly in a full circle."
     WALK -> "Walk 10 steps, turn a corner, and walk 10 more."
@@ -44,13 +46,13 @@ private fun sentence(v: View, n: String) = when (v.say) {
 
 @Composable
 fun Find(e: Engine, v: View, back: () -> Unit, data: () -> Unit) {
-    val i = LocalInk.current; val c = LocalContext.current; val head by e.heading.collectAsStateWithLifecycle(); val n = if (v.practice) "Your practice partner" else v.person.name.ifBlank { v.theirName ?: "Your person" }; val est = v.estimate
+    val i = LocalInk.current; val c = LocalContext.current; val head by e.heading.collectAsStateWithLifecycle(); val n = if (v.practice) "your practice partner" else v.person.name.ifBlank { v.theirName ?: "the other phone" }; val est = v.estimate
     var online by remember(v.online) { mutableStateOf(v.online) }
     // Taps quicken as the gap closes, so the phone can guide without being looked at.
     val now by rememberUpdatedState(v)
     LaunchedEffect(Unit) { while (true) { val q = now.estimate; if (e.store.buzz && q != null && q.halfWidth < 50 && now.say !in listOf(LISTENING, LOST, HERE) && abs(wrap180(q.bearing - e.heading.value)) < 18) { e.beacon.tap(q.metres < 10); delay((q.metres * 35).toLong().coerceIn(280, 1600)) } else delay(250) } }
     Column(Modifier.fillMaxSize().background(i.ground).safeDrawingPadding()) {
-        Box(Modifier.padding(horizontal = 8.dp)) { TopBar(n, back) }
+        Box(Modifier.padding(horizontal = 8.dp)) { TopBar(n.big(), back) }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Txt(when { v.practice -> "Pretend signals. Your real steps and turns count."; v.silent == null -> "Not heard yet"; v.via.isEmpty() -> "Last heard ${ago(v.silent)}"; else -> "Hearing them by ${v.via.joinToString(", ")}" }, T.small, i.dim, Modifier.fillMaxWidth().padding(start = 4.dp, bottom = 10.dp))
             if (!v.practice) { Needs(e); Choice(listOf("No network", "Online"), if (online) 1 else 0) { online = it == 1; e.mode(online) } }
@@ -58,7 +60,7 @@ fun Find(e: Engine, v: View, back: () -> Unit, data: () -> Unit) {
             Row(verticalAlignment = Alignment.Bottom) { val t = est?.let { metres(it.metres) } ?: "? m"; Txt(t.substringBefore(" "), T.huge, if (est == null) i.dim else i.text); Txt(t.substringAfter(" "), T.title, i.dim, Modifier.padding(start = 6.dp, bottom = 13.dp)) }
             Txt(buildString { append(if (est == null) "No distance yet" else if (metres(est.near) == metres(est.far)) "Give or take a metre" else "Between ${metres(est.near)} and ${metres(est.far)}"); v.rise?.let { r -> if (abs(r) > 2) append(if (r > 0) ", about ${r.roundToInt()} m above you" else ", about ${-r.roundToInt()} m below you") } }, T.small, i.dim, align = TextAlign.Center)
             Txt(sentence(v, n), T.say, m = Modifier.padding(top = 12.dp, bottom = 4.dp).semantics { liveRegion = LiveRegionMode.Polite }, align = TextAlign.Center)
-            if (!v.practice && v.theirWord != Word.NONE) Txt(if (v.theirWord == Word.WAITING) "$n is staying put for you" else "$n is walking to you", T.strong, i.beam.takeIf { i.dark } ?: i.text, Modifier.padding(top = 4.dp), TextAlign.Center)
+            if (!v.practice && v.theirWord != Word.NONE) Txt(if (v.theirWord == Word.WAITING) "${n.big()} is staying put for you" else "${n.big()} is walking to you", T.strong, i.beam.takeIf { i.dark } ?: i.text, Modifier.padding(top = 4.dp), TextAlign.Center)
             else if (!v.theyHold) Txt("Their phone is in a pocket or bag, so their steps are a rougher guess.", T.small, i.dim, Modifier.padding(top = 4.dp), TextAlign.Center)
             Spacer(Modifier.height(16.dp))
             if (!v.practice) {
@@ -71,7 +73,7 @@ fun Find(e: Engine, v: View, back: () -> Unit, data: () -> Unit) {
         }
     }
     if (v.flashing) Flash(n) { e.flash(false) }
-    if (v.ringing) Column(Modifier.fillMaxSize().background(i.beam).safeDrawingPadding().padding(24.dp), Arrangement.Center, Alignment.CenterHorizontally) { Txt("$n is looking for you", T.title, i.onBeam, align = TextAlign.Center); Txt("Hold your phone up high.", T.say, i.onBeam, Modifier.padding(top = 10.dp, bottom = 30.dp), TextAlign.Center)
+    if (v.ringing) Column(Modifier.fillMaxSize().background(i.beam).safeDrawingPadding().padding(24.dp), Arrangement.Center, Alignment.CenterHorizontally) { Txt("${n.big()} is looking for you", T.title, i.onBeam, align = TextAlign.Center); Txt("Hold your phone up high.", T.say, i.onBeam, Modifier.padding(top = 10.dp, bottom = 30.dp), TextAlign.Center)
         Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(i.onBeam).clickable { e.hush() }.padding(18.dp), Alignment.Center) { Txt("Stop ringing", T.strong, i.beam) } }
 }
 

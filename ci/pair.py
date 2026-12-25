@@ -24,7 +24,7 @@ time.sleep(5)
 a, b = D
 tap(a, "Add someone"); tap(b, "Add someone")
 code = next((t for t, _ in nodes(a) if re.fullmatch(r"[0-9A-Z]{5} [0-9A-Z]{5}", t)), "").replace(" ", ""); print("code read:", bool(code))
-tap(b, "Enter their code"); tap(b, "Their code", True); adb(b, "shell", "input", "text", code); time.sleep(1); adb(b, "shell", "input", "keyevent", "66"); time.sleep(1); pic("typed")
+tap(b, "Enter their code"); tap(b, "Their code", True); adb(b, "shell", "input", "text", code); time.sleep(1); pic("typed")
 tap(a, "They have entered it"); tap(b, "Add them"); time.sleep(12); pic("bluetooth")
 for d in D: adb(d, "shell", "am", "start", "-n", A + "/.MainActivity", "--es", "screen", "DATA")
 time.sleep(4); pic("bluetooth_data")
@@ -43,4 +43,4 @@ for d in D: adb(d, "shell", "am", "start", "-n", A + "/.MainActivity", "--es", "
 time.sleep(3); tap(a, "Ring their phone"); time.sleep(5); pic("ring")
 adb(b, "shell", "input", "keyevent", "HOME"); time.sleep(3); adb(b, "shell", "cmd", "statusbar", "expand-notifications"); time.sleep(2); pic("away")
 for d in D:
-    open(f"shots/crash_{d[-4:]}.txt", "w").write(adb(d, "logcat", "-d", "-b", "crash")); open(f"shots/log_{d[-4:]}.txt", "w").write("\n".join(l for l in adb(d, "logcat", "-d").splitlines() if re.search(r"Bearing|AndroidRuntime|ab0x|BtGatt|advertis", l))[-20000:])
+    open(f"shots/crash_{d[-4:]}.txt", "w").write(adb(d, "logcat", "-d", "-b", "crash")); open(f"shots/log_{d[-4:]}.txt", "w").write("\n".join(l for l in adb(d, "logcat", "-d").splitlines() if re.search(r"Bearing|ab0x|FATAL", l))[-20000:])
