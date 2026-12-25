@@ -1,0 +1,16 @@
+example.com:443 open Verify return code: 0 (ok)
+broker.hivemq.com:8883 open     Verify return code: 0 (ok)
+broker.hivemq.com:1883 open Verify return code: 0 (ok)
+broker.hivemq.com:8884 open     Verify return code: 0 (ok)
+broker.hivemq.com:8000 open 
+broker.emqx.io:8883 open Verify return code: 0 (ok)
+broker.emqx.io:1883 open Verify return code: 0 (ok)
+broker.emqx.io:8084 open Verify return code: 0 (ok)
+mqtt.eclipseprojects.io:8883 closed 
+mqtt.eclipseprojects.io:443 closed 
+test.mosquitto.org:8883 open verify error:num=20:unable to get local issuer certificate
+test.mosquitto.org:8886 open Verify return code: 0 (ok)
+test.mosquitto.org:8081 open Verify return code: 0 (ok)
+test.mosquitto.org:443 open Verify return code: 0 (ok)
+mqtt.fluux.io:8883 closed 
+public-mqtt-broker.bevywise.com:8883 closed 
