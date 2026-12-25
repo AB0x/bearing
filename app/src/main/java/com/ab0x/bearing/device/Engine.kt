@@ -138,7 +138,8 @@ class Engine(private val c: Context) {
 
     private fun heard(n: Note, via: String, rssi: Int?) {
         val t = now(); links[via] = t; packets++; if (rssi != null && rssi < 0) bin.add(rssi.toDouble())
-        n.name?.let { if (theirName == null || it.length > theirName!!.length) theirName = it; person?.let { p -> if (p.name.isBlank()) keep(p.copy(name = it)) } }
+        // The smallest packets carry only the start of a name, so a longer version replaces it, but never a name typed on this phone.
+        n.name?.let { val old = theirName; if (old == null || (it.length > old.length && it.startsWith(old))) { theirName = it; person?.let { p -> if (p.name.isBlank() || p.name == old) keep(p.copy(name = it)) } } }
         n.gapSeq?.let { chirper?.theirs(it, n.gap) }; n.uwb?.let { uwb?.meet(it) }
         if (n.session < 0) return
         val o = last; if (o != null && !Note.newer(n.tick, o.tick) && t - lastAt < 5) { more(n, t); return }

@@ -28,7 +28,7 @@ import java.util.Date
 import java.util.Locale
 import kotlin.math.*
 
-fun metres(v: Double) = if (v < 995) "${if (v < 30) v.roundToInt() else (v / 5).roundToInt() * 5} m" else "%.1f km".format(v / 1000)
+fun metres(v: Double) = if (v < 995) "${if (v < 30) v.roundToInt().coerceAtLeast(1) else (v / 5).roundToInt() * 5} m" else "%.1f km".format(v / 1000)
 fun ago(s: Double) = if (s < 60) "${s.roundToInt()} seconds ago" else if (s < 5400) "${(s / 60).roundToInt()} min ago" else "${(s / 3600).roundToInt()} hours ago"
 
 private fun String.big() = replaceFirstChar { it.uppercase() }
