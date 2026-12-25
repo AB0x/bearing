@@ -63,7 +63,7 @@ class SoundRanger(val fs: Int, val leader: Boolean, quiet: Boolean) {
     /** New offsets start here, leaving earlier ones to look back over for the direct arrival. */
     private val back = size - n - Chirp.HOP - 512
     private val a = FloatArray(size); private val b = FloatArray(size); private var base = -(size - Chirp.HOP).toLong(); private var stereo = false
-    private var tUp = Double.NaN; private var next = fs.toLong(); private var answer = -1L; private var lagSeen = Double.NaN
+    private var tUp = Double.NaN; private var next = fs.toLong(); private var answer = -1L; private var rest = -1e18; private var lagSeen = Double.NaN
     var seq = 0; private set
     var gap = 0.0; private set
     /** Samples by which the partner's chirp reached the second microphone after the first. */
@@ -82,10 +82,11 @@ class SoundRanger(val fs: Int, val leader: Boolean, quiet: Boolean) {
         // Still climbing at the far edge: the chirp is only partly recorded, and the next block will see it whole.
         val whole = (back until e.size).maxOf { e[it] } < 1.3f * top(e)
         if (whole) Chirp.first(e, back, back + Chirp.HOP, need)?.let { h -> val at = start + h.at
-            if (kind === up) { if (leader || answer < 0) { if (tUp.isNaN() || abs(at - tUp) > 3000) { tUp = at; if (!leader) { answer = at.toLong() + max(n + (fs * .12).toLong(), (fs * .3).toLong()); clear = h.clear; lagSeen = side(kind, h.at) } } } }
+            // A phone's own loud answer rings in the other matcher too, so the follower waits a moment before listening for the next call.
+            if (kind === up) { if (leader || (answer < 0 && at > rest)) { if (tUp.isNaN() || abs(at - tUp) > 3000) { tUp = at; if (!leader) { answer = at.toLong() + max(n + (fs * .12).toLong(), (fs * .3).toLong()); clear = h.clear; lagSeen = side(kind, h.at) } } } }
             else if (at - tUp > fs * .15 && at - tUp < fs * 1.6) {
                 if (leader) { clear = h.clear; lagSeen = side(kind, h.at) }
-                gap = at - tUp; lag = lagSeen; seq = (seq + 1) and 255; tUp = Double.NaN; answer = -1
+                gap = at - tUp; lag = lagSeen; seq = (seq + 1) and 255; tUp = Double.NaN; answer = -1; rest = at + n + fs * .5
             }
         }
         val now = start + size
