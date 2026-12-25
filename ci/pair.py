@@ -25,7 +25,7 @@ a, b = D
 tap(a, "Add someone"); tap(b, "Add someone")
 code = next((t for t, _ in nodes(a) if re.fullmatch(r"[0-9A-Z]{5} [0-9A-Z]{5}", t)), "").replace(" ", ""); print("code read:", bool(code))
 tap(b, "Enter their code"); tap(b, "Their code", True); adb(b, "shell", "input", "text", code); time.sleep(1); pic("typed")
-tap(a, "They have entered it"); tap(b, "Add them"); time.sleep(12); pic("bluetooth")
+tap(a, "They have entered it"); adb(b, "shell", "input", "keyevent", "66"); time.sleep(12); pic("bluetooth")
 for d in D: adb(d, "shell", "am", "start", "-n", A + "/.MainActivity", "--es", "screen", "DATA")
 time.sleep(4); pic("bluetooth_data")
 for d in D: adb(d, "shell", "am", "start", "-n", A + "/.MainActivity", "--es", "screen", "FIND")

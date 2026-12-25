@@ -53,9 +53,9 @@ fun Switcher(title: String, about: String, on: Boolean, set: (Boolean) -> Unit) 
 
 @Composable
 fun Field(label: String, value: String, hint: String, m: Modifier = Modifier, keys: KeyboardOptions = KeyboardOptions.Default, style: TextStyle = T.body, done: () -> Unit = {}, set: (String) -> Unit) {
-    val i = LocalInk.current; val fm = androidx.compose.ui.platform.LocalFocusManager.current
+    val i = LocalInk.current; val board = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     Column(m.fillMaxWidth()) { Txt(label, T.strong, m = Modifier.padding(bottom = 6.dp))
-        BasicTextField(value, set, Modifier.fillMaxWidth().semantics { contentDescription = label }, textStyle = style.copy(color = i.text), singleLine = true, cursorBrush = SolidColor(i.beam), keyboardOptions = keys, keyboardActions = KeyboardActions { fm.clearFocus(); done() }) { inner ->
+        BasicTextField(value, set, Modifier.fillMaxWidth().semantics { contentDescription = label }, textStyle = style.copy(color = i.text), singleLine = true, cursorBrush = SolidColor(i.beam), keyboardOptions = keys, keyboardActions = KeyboardActions { board?.hide(); done() }) { inner ->
             Box(Modifier.clip(Tag).background(i.raised).border(1.5.dp, i.line, Tag).padding(14.dp, 14.dp)) { if (value.isEmpty()) Txt(hint, style, i.dim); inner() } } }
 }
 

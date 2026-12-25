@@ -55,7 +55,7 @@ fun Pair(store: Store, given: String?, back: () -> Unit, done: (Person) -> Unit)
     } else {
         Scanner { Code.find(it)?.let { k -> typed = Code.show(k); add(k, false) } }
         Spacer(Modifier.height(16.dp))
-        Field("Their code", typed, "10 letters and numbers", keys = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, autoCorrectEnabled = false, imeAction = ImeAction.Done), style = T.say) { typed = it; bad = null }
+        Field("Their code", typed, "10 letters and numbers", keys = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, autoCorrectEnabled = false, imeAction = ImeAction.Done), style = T.say, done = { add(typed, false) }) { typed = it; bad = null }
         bad?.let { Txt(it, T.strong, i.alarm, Modifier.padding(top = 8.dp).semantics { liveRegion = LiveRegionMode.Polite }) }
     }
     Spacer(Modifier.height(20.dp)); Field("Their name", who, "Leave empty to use the name on their phone") { who = it.take(24) }
