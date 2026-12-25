@@ -2,6 +2,7 @@ package com.ab0x.bearing.core
 
 import java.io.DataInputStream
 import java.io.OutputStream
+import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.Socket
 import javax.net.ssl.SSLSocket
@@ -23,7 +24,9 @@ class Mqtt(val host: String, val port: Int, private val listen: String, private 
 
     private fun talk() {
         onState("Connecting")
-        val raw = Socket().apply { connect(InetSocketAddress(host, port), 8000); tcpNoDelay = true }
+        // A name can stand for several addresses and some may be out of order, so each is tried in turn.
+        var why: Exception? = null; val raw = InetAddress.getAllByName(host).firstNotNullOfOrNull { a -> val t = Socket(); try { t.connect(InetSocketAddress(a, port), 5000); t } catch (e: Exception) { why = Exception("${a.hostAddress}: ${e.message}"); runCatching { t.close() }; null } } ?: throw why ?: Exception("No address")
+        raw.tcpNoDelay = true
         val s = if (port == 1883) raw else ((SSLSocketFactory.getDefault() as SSLSocketFactory).createSocket(raw, host, port, true) as SSLSocket).also { sock = it; it.soTimeout = 10_000
             // Makes the handshake itself refuse a certificate that belongs to another host.
             it.sslParameters = it.sslParameters.apply { endpointIdentificationAlgorithm = "HTTPS" }; it.startHandshake() }
