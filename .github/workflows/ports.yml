@@ -1,0 +1,13 @@
+name: Ports
+on: { push: { branches: [probe] } }
+permissions: { contents: write }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for hp in example.com:443 broker.hivemq.com:8883 broker.hivemq.com:1883 broker.hivemq.com:8884 broker.hivemq.com:8000 broker.emqx.io:8883 broker.emqx.io:1883 broker.emqx.io:8084 mqtt.eclipseprojects.io:8883 mqtt.eclipseprojects.io:443 test.mosquitto.org:8883 test.mosquitto.org:8886 test.mosquitto.org:8081 test.mosquitto.org:443 mqtt.fluux.io:8883 public-mqtt-broker.bevywise.com:8883; do
+            h=${hp%:*}; p=${hp#*:}; if timeout 8 bash -c "</dev/tcp/$h/$p" 2>/dev/null; then t=open; c=$(echo | timeout 8 openssl s_client -connect $hp -servername $h -verify_return_error 2>&1 | grep -E "Verify return code|verify error" | head -1); else t=closed; c=; fi; echo "$hp $t $c"; done | tee ports.txt
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash ci/keep.sh ports ports.txt
