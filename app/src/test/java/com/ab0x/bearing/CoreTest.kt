@@ -38,7 +38,8 @@ class CoreTest {
     @Test fun satellitesGiveTheOffset() {
         val errors = (1L..150).map { seed -> val d = Dice(seed); val b = doubleArrayOf(d.between(-150.0, 150.0), d.between(-150.0, 150.0), d.between(-5.0, 5.0)); val clock = d.between(-3e5, 3e5); val dt = d.between(-1.0, 1.0); val family = d.between(-20.0, 20.0); val a = ArrayList<Sat>(); val o = ArrayList<Sat>()
             for (k in 0 until 14) { val az = d.between(0.0, 360.0); val el = Math.toDegrees(asin(d.between(.1, 1.0))); val c = cos(el.rad); val s = doubleArrayOf(2.2e7 * c * sin(az.rad), 2.2e7 * c * cos(az.rad), 2.2e7 * sin(el.rad)); val v = doubleArrayOf(d.between(-2500.0, 2500.0), d.between(-2500.0, 2500.0), d.between(-600.0, 600.0))
-                fun far(t: Double, p: DoubleArray) = sqrt((0..2).sumOf { (s[it] + v[it] * t - p[it]).pow(2) }); val z = DoubleArray(3); val rate = far(.5, z) - far(-.5, z); val shared = d.between(-30.0, 30.0); val id = (if (k < 8) 0 else 64) + k + 1
+                fun far(t: Double, p: DoubleArray) = sqrt((0..2).sumOf { (s[it] + v[it] * t - p[it]).pow(2) })
+                val z = DoubleArray(3); val rate = far(.5, z) - far(-.5, z); val shared = d.between(-30.0, 30.0); val id = (if (k < 8) 0 else 64) + k + 1
                 a += Sat(id, far(0.0, z) + shared + 2 * d.gauss() + 7e7, rate, round(az), round(el), d.between(25.0, 45.0)); o += Sat(id, far(dt, b) + shared + clock + (if (k < 8) 0.0 else family) + 2 * d.gauss() + (if (d.next() < .1) 20.0 else 0.0) + 7e7, rate) }
             Satellites.offset(Sky(300_000_000, a), Sky(300_000_000 + (dt * 1000).toLong(), o))?.let { hypot(it.east - b[0], it.north - b[1]) } ?: 999.0 }.sorted()
         assertTrue("median ${errors[75]}", errors[75] < 8)
