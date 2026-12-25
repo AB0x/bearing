@@ -17,9 +17,9 @@ import com.ab0x.bearing.R
  * Look: a lamp beam on a deep blue road sign. The beam is the one loud thing and always means the same: where the other person may be.
  * Overpass comes from the lettering of highway signs, drawn to be read at a glance while moving.
  */
-class Ink(val dark: Boolean, val ground: Color, val raised: Color, val line: Color, val text: Color, val dim: Color, val beam: Color, val onBeam: Color, val alarm: Color)
-private val Night = Ink(true, Color(0xFF10204B), Color(0xFF1C2F68), Color(0xFF4760A8), Color(0xFFF4F7FF), Color(0xFFB1BFE8), Color(0xFFFFC83D), Color(0xFF10204B), Color(0xFFFF8674))
-private val Day = Ink(false, Color(0xFFE6ECFA), Color(0xFFFFFFFF), Color(0xFF93A4D2), Color(0xFF10204B), Color(0xFF465788), Color(0xFFFFB700), Color(0xFF10204B), Color(0xFFB3261E))
+class Ink(val dark: Boolean, val ground: Color, val raised: Color, val line: Color, val text: Color, val dim: Color, val beam: Color, val onBeam: Color, val alarm: Color, val pool: Color)
+private val Night = Ink(true, Color(0xFF10204B), Color(0xFF1C2F68), Color(0xFF4760A8), Color(0xFFF4F7FF), Color(0xFFB1BFE8), Color(0xFFFFC83D), Color(0xFF10204B), Color(0xFFFF8674), Color(0xFF3F5DB8))
+private val Day = Ink(false, Color(0xFFE6ECFA), Color(0xFFFFFFFF), Color(0xFF93A4D2), Color(0xFF10204B), Color(0xFF465788), Color(0xFFFFB700), Color(0xFF10204B), Color(0xFFB3261E), Color(0xFFB9C8F2))
 val LocalInk = staticCompositionLocalOf { Night }
 
 private val Face = FontFamily(Font(R.font.overpass_400), Font(R.font.overpass_600, FontWeight.SemiBold), Font(R.font.overpass_800, FontWeight.ExtraBold))

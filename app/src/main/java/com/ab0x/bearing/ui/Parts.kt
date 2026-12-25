@@ -73,31 +73,31 @@ fun Page(title: String?, back: () -> Unit = {}, body: @Composable ColumnScope.()
 }
 
 /**
- * The dial. The beam is the belief itself: its reach in each direction is how likely that direction is, so a wide pool of light means
- * "not sure yet" and a narrow beam means "that way". The top of the dial is the way the phone points.
+ * The dial. The beam is the belief itself: its reach in each direction is how likely that direction is, so a wide blue pool means
+ * "not sure yet" and a narrow yellow beam means "that way". The top of the dial is the way the phone points.
  */
 @Composable
 fun Dial(ring: FloatArray?, bearing: Double?, other: Double?, halfWidth: Double, heading: Double, m: Modifier = Modifier, still: Boolean = false) {
     val i = LocalInk.current; val tm = rememberTextMeasurer(); val shown = remember { FloatArray(72) { .55f } }; var arrow by remember { mutableDoubleStateOf(bearing ?: 0.0) }; var face by remember { mutableDoubleStateOf(heading) }; var sure by remember { mutableFloatStateOf(0f) }; var frame by remember { mutableIntStateOf(0) }
     val r by rememberUpdatedState(ring); val b by rememberUpdatedState(bearing); val h by rememberUpdatedState(heading); val hw by rememberUpdatedState(halfWidth)
     fun near(a: Double, to: Double, k: Double) = com.ab0x.bearing.core.wrap360(a + com.ab0x.bearing.core.wrap180(to - a) * k)
-    LaunchedEffect(Unit) { while (true) withFrameNanos {
+    LaunchedEffect(Unit) { var then = 0L; while (true) withFrameNanos { t0 ->
         // Glide towards the newest answer, and draw nothing new once it is reached.
-        val k = if (still) 1f else .12f; var move = 0f; val from = shown.copyOf()
+        val dt = if (then == 0L) .016 else ((t0 - then) / 1e9).coerceIn(.0, .5); then = t0; val k = if (still) 1f else (1 - exp(-dt / .16)).toFloat(); var move = 0f; val from = shown.copyOf()
         r?.let { q -> for (j in 0 until 72) { shown[j] += (q[j] - shown[j]) * k; move = max(move, abs(shown[j] - from[j])) } }
         b?.let { val a = near(arrow, it, k.toDouble()); if (abs(com.ab0x.bearing.core.wrap180(a - arrow)) > .05) arrow = a }
-        val f = near(face, h, if (still) 1.0 else .35); if (abs(com.ab0x.bearing.core.wrap180(f - face)) > .05) face = f
+        val f = near(face, h, if (still) 1.0 else 1 - exp(-dt / .05)); if (abs(com.ab0x.bearing.core.wrap180(f - face)) > .05) face = f
         val t = if (r == null) 0f else (1 - (hw / 120)).coerceIn(0.0, 1.0).toFloat(); if (abs(t - sure) > .004f) sure += (t - sure) * k; if (move > .002f) frame++ } }
     Canvas(m.aspectRatio(1f)) {
         frame; val c = center; val rim = size.minDimension / 2 - 26.dp.toPx()
         fun at(deg: Double, rad: Float) = Offset(c.x + rad * sin(Math.toRadians(deg)).toFloat(), c.y - rad * cos(Math.toRadians(deg)).toFloat())
         val aligned = b != null && hw < 60 && abs(com.ab0x.bearing.core.wrap180(arrow - face)) < 18
         drawCircle(i.raised, rim, c)
-        if (r != null) { val p = Path(); for (j in 0..72) { val v = shown[j % 72].coerceIn(0f, 1f); val o = at((j + .5) * 5 - face, rim * (.1f + .9f * sqrt(v))); if (j == 0) p.moveTo(o.x, o.y) else p.lineTo(o.x, o.y) }; p.close(); drawPath(p, i.beam.copy(alpha = .3f + .7f * sure)) }
+        if (r != null) { val p = Path(); for (j in 0..72) { val v = shown[j % 72].coerceIn(0f, 1f); val o = at((j + .5) * 5 - face, rim * (.1f + .9f * sqrt(v))); if (j == 0) p.moveTo(o.x, o.y) else p.lineTo(o.x, o.y) }; p.close(); drawPath(p, lerp(i.pool, i.beam, ((sure - .3f) / .2f).coerceIn(0f, 1f))) }
         for (d in 0 until 360 step 30) { val a = d - face; drawLine(i.line, at(a, rim - if (d % 90 == 0) 12.dp.toPx() else 6.dp.toPx()), at(a, rim), 1.6.dp.toPx()) }
         drawCircle(if (aligned) i.beam else i.line, rim, c, style = Stroke(if (aligned) 7.dp.toPx() else 1.6.dp.toPx()))
         val n = tm.measure("N", T.data.copy(color = i.dim)); val no = at(-face, rim + 15.dp.toPx()); val clash = b != null && abs(com.ab0x.bearing.core.wrap180(arrow)) < 14; if (!clash) drawText(n, topLeft = no - Offset(n.size.width / 2f, n.size.height / 2f))
-        fun head(deg: Double, solid: Boolean) { val s = if (solid) 1f else .72f; val p = Path().apply { val a = at(deg, rim + 24.dp.toPx() * s); val w = 11.0 * s; val l = at(deg - w * 100 / (rim / density) * 1.4, rim + 3.dp.toPx()); val q = at(deg + w * 100 / (rim / density) * 1.4, rim + 3.dp.toPx()); moveTo(a.x, a.y); lineTo(l.x, l.y); lineTo(q.x, q.y); close() }; if (solid) drawPath(p, i.text) else drawPath(p, i.text, style = Stroke(2.dp.toPx(), join = StrokeJoin.Round)) }
+        fun head(deg: Double, solid: Boolean) { val s = if (solid) 1f else .72f; val p = Path().apply { val a = at(deg, rim + 25.dp.toPx() * s); val w = 8.0 * s; val l = at(deg - w * 100 / (rim / density) * 1.4, rim + 3.dp.toPx()); val q = at(deg + w * 100 / (rim / density) * 1.4, rim + 3.dp.toPx()); moveTo(a.x, a.y); lineTo(l.x, l.y); lineTo(q.x, q.y); close() }; if (solid) drawPath(p, i.text) else drawPath(p, i.text, style = Stroke(2.dp.toPx(), join = StrokeJoin.Round)) }
         if (b != null) { head(arrow - face, true); other?.let { head(it - face, false) } }
         // Me, facing the top of the dial.
         drawCircle(i.ground, 13.dp.toPx(), c); drawPath(Path().apply { val s = 8.dp.toPx(); moveTo(c.x, c.y - s); lineTo(c.x - s * .72f, c.y + s * .7f); lineTo(c.x, c.y + s * .35f); lineTo(c.x + s * .72f, c.y + s * .7f); close() }, i.text)

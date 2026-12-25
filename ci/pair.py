@@ -10,9 +10,9 @@ def nodes(d):
         if "<node" in x: return [(m[1] or m[2], tuple(map(int, m[3].split(",")))) for m in ((None, *t) for t in ((t[0], t[1], ",".join(t[2:])) for t in re.findall(r'text="([^"]*)"[^>]*?content-desc="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)))]
         time.sleep(1)
     return []
-def tap(d, label):
+def tap(d, label, last=False):
     for _ in range(5):
-        for t, (a, b, c, e) in nodes(d):
+        for t, (a, b, c, e) in (nodes(d)[::-1] if last else nodes(d)):
             if t == label: adb(d, "shell", "input", "tap", str((a + c) // 2), str((b + e) // 2)); time.sleep(1.5); return True
         adb(d, "shell", "input", "swipe", "500", "1700", "500", "1100", "200"); time.sleep(1)
     print("not found:", label, [n[0] for n in nodes(d)][:30]); return False
@@ -23,8 +23,8 @@ for d in D:
 time.sleep(5)
 a, b = D
 tap(a, "Add someone"); tap(b, "Add someone")
-code = next((t for t, _ in nodes(a) if re.fullmatch(r"(?:\S ){9}\S", t)), "").replace(" ", ""); print("code read:", bool(code))
-tap(b, "Enter their code"); tap(b, "Their code"); adb(b, "shell", "input", "text", code); time.sleep(1); adb(b, "shell", "input", "keyevent", "66"); time.sleep(1); pic("typed")
+code = next((t for t, _ in nodes(a) if re.fullmatch(r"[0-9A-Z]{5} [0-9A-Z]{5}", t)), "").replace(" ", ""); print("code read:", bool(code))
+tap(b, "Enter their code"); tap(b, "Their code", True); adb(b, "shell", "input", "text", code); time.sleep(1); adb(b, "shell", "input", "keyevent", "66"); time.sleep(1); pic("typed")
 tap(a, "They have entered it"); tap(b, "Add them"); time.sleep(12); pic("bluetooth")
 for d in D: adb(d, "shell", "am", "start", "-n", A + "/.MainActivity", "--es", "screen", "DATA")
 time.sleep(4); pic("bluetooth_data")
