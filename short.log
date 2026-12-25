@@ -1,0 +1,13 @@
+> Task :app:compileReleaseUnitTestKotlin FAILED
+e: file:///home/runner/work/bearing/bearing/app/src/test/java/com/ab0x/bearing/CoreTest.kt:41:112 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:mergeReleaseJavaResource
+--
+* What went wrong:
+Execution failed for task ':app:compileReleaseUnitTestKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+--
+BUILD FAILED in 36s
+44 actionable tasks: 44 executed
